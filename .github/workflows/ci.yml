@@ -30,18 +30,19 @@ jobs:
     name: "PlatformIO"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Setup Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
-          python-version: "3.13"
-          cache: "pip"
+          python-version: "3.14"
       - name: Setup
         run: |
-          pip install -U -r requirements.txt
+          uv venv
+          uv pip install -r requirements.txt
+          . .venv/bin/activate
           ./setup-pio-settings.sh
           pio pkg update
       - name: Build
-        run: pio run
+        run: .venv/bin/pio run
 
   formatting-check:
     name: "formatting"
